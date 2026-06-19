@@ -24,57 +24,19 @@
       --font-sans:  'Inter', system-ui, sans-serif;
     }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: var(--font-sans);
-      font-weight: 300;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-      background-size: 200px 200px;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.5rem 3rem;
-      background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
-    }
-    .nav-logo {
-      font-family: var(--font-serif); font-size: 1.1rem; font-weight: 400;
-      letter-spacing: 0.15em; color: var(--white); text-decoration: none; text-transform: uppercase;
-    }
+    body { background: var(--black); color: var(--white); font-family: var(--font-sans); font-weight: 300; line-height: 1.6; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); background-size: 200px 200px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent); }
+    .nav-logo { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 400; letter-spacing: 0.15em; color: var(--white); text-decoration: none; text-transform: uppercase; }
     .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      color: var(--grey); text-decoration: none; font-size: 0.7rem;
-      letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s;
-    }
+    .nav-links a { color: var(--grey); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s; }
     .nav-links a:hover { color: var(--gold); }
     .nav-social { display: flex; gap: 1.25rem; align-items: center; margin-left: 2.5rem; }
     .nav-social a { color: var(--grey); transition: color 0.3s; display: flex; align-items: center; }
     .nav-social a:hover { color: var(--gold); }
     .nav-social svg { width: 16px; height: 16px; fill: currentColor; }
-
-    /* HERO */
-    #hero {
-      min-height: 100vh; display: flex; flex-direction: column;
-      justify-content: flex-end; padding: 0 3rem 6rem; position: relative; overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 70% 40%, rgba(200,169,110,0.07) 0%, transparent 60%),
-                  radial-gradient(ellipse at 20% 80%, rgba(100,60,20,0.12) 0%, transparent 50%);
-    }
+    #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 3rem 6rem; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 40%, rgba(200,169,110,0.07) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(100,60,20,0.12) 0%, transparent 50%); }
     .hero-line { width: 1px; height: 80px; background: var(--gold); opacity: 0.4; margin-bottom: 2rem; }
     .hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 500; }
     h1 { font-family: var(--font-serif); font-size: clamp(4rem, 10vw, 9rem); font-weight: 300; line-height: 0.9; letter-spacing: -0.02em; color: var(--white); margin-bottom: 2rem; }
@@ -82,110 +44,35 @@
     .hero-sub { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); display: flex; gap: 2rem; align-items: center; }
     .hero-scroll { position: absolute; bottom: 2.5rem; right: 3rem; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--grey); writing-mode: vertical-rl; display: flex; align-items: center; gap: 1rem; }
     .hero-scroll::after { content: ''; width: 1px; height: 50px; background: var(--gold); opacity: 0.4; }
-
-    /* SECTIONS */
     section { padding: 7rem 3rem; }
     .section-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 4rem; }
     .section-number { font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold); font-weight: 500; }
     .section-title { font-family: var(--font-serif); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; letter-spacing: -0.01em; line-height: 1; }
     .section-rule { flex: 1; height: 1px; background: var(--border); }
-
-    /* GUITAR */
     #guitar { background: var(--dark); }
     .guitar-intro { max-width: 600px; font-size: 1rem; color: var(--grey); line-height: 1.8; margin-bottom: 4rem; }
     .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-
-    /* VIDEO CARD */
-    .video-card {
-      background: var(--mid); border: 1px solid var(--border);
-      border-radius: 2px; overflow: hidden; transition: border-color 0.3s, transform 0.3s;
-    }
+    .video-card { background: var(--mid); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
     .video-card:hover { border-color: rgba(200,169,110,0.3); transform: translateY(-3px); }
-
-    /* VIDEO WRAPPER */
-    .tiktok-wrap {
-      position: relative; width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    /* Native HTML5 video player */
-    .native-video {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Dark cinematic placeholder shown before click */
-    .video-poster {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 1.5rem;
-      background: linear-gradient(160deg, #141414 0%, #0a0a0a 100%);
-      transition: opacity 0.4s;
-      z-index: 2;
-    }
+    .tiktok-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; cursor: pointer; }
+    .native-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-poster { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; background: linear-gradient(160deg, #141414 0%, #0a0a0a 100%); transition: opacity 0.4s; z-index: 2; }
     .video-poster.hidden { opacity: 0; pointer-events: none; }
-
-    /* Decorative line above title */
     .poster-rule { width: 30px; height: 1px; background: var(--gold); opacity: 0.5; }
-
-    .poster-artist {
-      font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--gold); font-weight: 500;
-    }
-    .poster-title {
-      font-family: var(--font-serif); font-size: 1.4rem; font-weight: 300;
-      color: var(--white); text-align: center; padding: 0 2rem; line-height: 1.3;
-    }
-
-    /* Play button */
-    .play-btn {
-      width: 64px; height: 64px; border-radius: 50%;
-      border: 1.5px solid rgba(200,169,110,0.6);
-      display: flex; align-items: center; justify-content: center;
-      transition: border-color 0.3s, background 0.3s;
-      margin-top: 0.5rem;
-    }
-    .tiktok-wrap:hover .play-btn {
-      border-color: var(--gold);
-      background: rgba(200,169,110,0.1);
-    }
+    .poster-artist { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+    .poster-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 300; color: var(--white); text-align: center; padding: 0 2rem; line-height: 1.3; }
+    .play-btn { width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid rgba(200,169,110,0.6); display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, background 0.3s; margin-top: 0.5rem; }
+    .tiktok-wrap:hover .play-btn { border-color: var(--gold); background: rgba(200,169,110,0.1); }
     .play-btn svg { width: 22px; height: 22px; fill: var(--gold); margin-left: 4px; }
-
-    .poster-hint {
-      font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
-      color: rgba(136,136,136,0.5);
-    }
-
-    /* The actual TikTok iframe — hidden until play clicked */
-    .tiktok-frame {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      border: none; z-index: 1;
-    }
-
-    /* Coming soon card */
+    .poster-hint { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(136,136,136,0.5); }
+    .tiktok-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: none; z-index: 1; }
     .video-poster.coming-soon { cursor: default; }
-    .coming-soon-badge {
-      font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--grey); border: 1px solid var(--border); padding: 0.4rem 1rem;
-    }
-
+    .coming-soon-badge { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--grey); border: 1px solid var(--border); padding: 0.4rem 1rem; }
     .video-meta { padding: 1.25rem 1.5rem; }
     .video-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 400; margin-bottom: 0.25rem; color: var(--white); }
     .video-artist-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
-
-    .tiktok-cta {
-      display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 3rem;
-      padding: 0.85rem 2rem; border: 1px solid var(--border); color: var(--grey);
-      text-decoration: none; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.3s;
-    }
+    .tiktok-cta { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 3rem; padding: 0.85rem 2rem; border: 1px solid var(--border); color: var(--grey); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.3s; }
     .tiktok-cta:hover { border-color: var(--gold); color: var(--gold); }
-
-    /* WRITING */
     #writing { background: var(--black); position: relative; }
     #writing::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); opacity: 0.3; }
     .writing-intro { max-width: 600px; font-size: 1rem; color: var(--grey); line-height: 1.8; margin-bottom: 4rem; }
@@ -202,8 +89,6 @@
     .posts-loading { padding: 3rem; text-align: center; color: var(--grey); font-size: 0.8rem; letter-spacing: 0.1em; background: var(--mid); border: 1px solid var(--border); }
     .substack-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; background: var(--gold-dim); border: 1px solid rgba(200,169,110,0.3); color: var(--gold); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.3s; }
     .substack-cta:hover { background: rgba(200,169,110,0.25); border-color: var(--gold); }
-
-    /* ABOUT */
     #about { background: var(--dark); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
     @media (max-width: 768px) { #about { grid-template-columns: 1fr; gap: 3rem; } }
     .about-left .section-header { margin-bottom: 2rem; }
@@ -215,13 +100,9 @@
     .about-links a { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; text-decoration: none; color: var(--grey); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; }
     .about-links a:hover { color: var(--gold); }
     .about-links a span { opacity: 0.4; font-size: 0.9rem; }
-
-    /* FOOTER */
     footer { padding: 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .footer-name { font-family: var(--font-serif); font-size: 0.9rem; color: var(--grey); letter-spacing: 0.1em; }
     .footer-copy { font-size: 0.65rem; color: rgba(136,136,136,0.5); letter-spacing: 0.1em; }
-
-    /* MOBILE */
     @media (max-width: 768px) {
       nav { padding: 1.25rem 1.5rem; }
       .nav-links { display: none; }
@@ -305,44 +186,59 @@
       </div>
     </div>
 
-    <!-- VIDEO 3: In Your Atmosphere -->
-<div class="video-card">
-<div class="tiktok-wrap" style="cursor:default;">
-<video class="native-video" controls loop playsinline preload="none" poster="thumb-in-your-atmosphere.jpg">
-<source src="in-your-atmosphere.mp4" type="video/mp4">
-</video>
-</div>
-<div class="video-meta">
-<div class="video-artist-label">John Mayer / Michael Jackson</div>
-<div class="video-title">Human Nature</div>
-</div>
-</div>
+    <!-- VIDEO 3: Human Nature -->
+    <div class="video-card">
+      <div class="tiktok-wrap" style="cursor:default;">
+        <video class="native-video" controls loop playsinline preload="none" poster="thumb-in-your-atmosphere.jpg">
+          <source src="in-your-atmosphere.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-meta">
+        <div class="video-artist-label">John Mayer / Michael Jackson</div>
+        <div class="video-title">Human Nature</div>
+      </div>
+    </div>
 
-<!-- VIDEO 4: Human Nature -->
-<div class="video-card">
-<div class="tiktok-wrap" style="cursor:default;">
-<video class="native-video" controls loop playsinline preload="none" poster="thumb-human-nature.jpg">
-<source src="human-nature.mp4" type="video/mp4">
-</video>
-</div>
-<div class="video-meta">
-<div class="video-artist-label">John Mayer</div>
-<div class="video-title">In Your Atmosphere</div>
-</div>
-</div>
+    <!-- VIDEO 4: In Your Atmosphere -->
+    <div class="video-card">
+      <div class="tiktok-wrap" style="cursor:default;">
+        <video class="native-video" controls loop playsinline preload="none" poster="thumb-human-nature.jpg">
+          <source src="human-nature.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-meta">
+        <div class="video-artist-label">John Mayer</div>
+        <div class="video-title">In Your Atmosphere</div>
+      </div>
+    </div>
 
-<!-- VIDEO 5: Daughters -->
-<div class="video-card">
-<div class="tiktok-wrap" style="cursor:default;">
-<video class="native-video" controls loop playsinline preload="none" poster="thumb-daughters.jpg">
-<source src="daughters.mp4" type="video/mp4">
-</video>
-</div>
-<div class="video-meta">
-<div class="video-artist-label">John Mayer</div>
-<div class="video-title">Daughters — Live in LA</div>
-</div>
-</div>
+    <!-- VIDEO 5: Daughters -->
+    <div class="video-card">
+      <div class="tiktok-wrap" style="cursor:default;">
+        <video class="native-video" controls loop playsinline preload="none" poster="thumb-daughters.jpg">
+          <source src="daughters.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-meta">
+        <div class="video-artist-label">John Mayer</div>
+        <div class="video-title">Daughters — Live in LA</div>
+      </div>
+    </div>
+
+    <!-- VIDEO 6: Little Wing -->
+    <div class="video-card">
+      <div class="tiktok-wrap" style="cursor:default;">
+        <video class="native-video" controls loop playsinline preload="none" poster="thumb-little-wing.jpg">
+          <source src="little-wing.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-meta">
+        <div class="video-artist-label">Jimi Hendrix</div>
+        <div class="video-title">Little Wing</div>
+      </div>
+    </div>
+
+  </div>
 
   <a class="tiktok-cta" href="https://www.tiktok.com/@reload_dat" target="_blank">View all videos on TikTok &nbsp;→</a>
 </section>
@@ -395,24 +291,6 @@
 </footer>
 
 <script>
-  function loadVideo(wrapId, videoId) {
-    var poster = document.getElementById('poster-' + wrapId.replace('wrap-',''));
-    var wrap   = document.getElementById(wrapId);
-    // Fade out the poster
-    poster.classList.add('hidden');
-    // Create and insert the iframe
-    var iframe = document.createElement('iframe');
-    iframe.className   = 'tiktok-frame';
-    iframe.src         = 'https://www.tiktok.com/embed/v2/' + videoId + '?autoplay=1';
-    iframe.allow       = 'autoplay; encrypted-media';
-    iframe.allowFullscreen = true;
-    wrap.appendChild(iframe);
-    // Remove click handler so it doesn't fire again
-    wrap.onclick = null;
-    wrap.style.cursor = 'default';
-  }
-
-  // Substack RSS loader
   (async function loadPosts() {
     var container = document.getElementById('posts-container');
     var RSS_URL   = 'https://bhafterthecredits.substack.com/feed';
